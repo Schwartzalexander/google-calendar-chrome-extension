@@ -23,6 +23,10 @@
 
       <input id="fileInput" type="file" accept=".ics,.vcs,text/calendar" hidden>
       <button id="chooseButton" type="button">Datei offnen</button>
+      <div id="progress" class="progress" hidden>
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="progressText">Bitte warten...</span>
+      </div>
       <p id="status" class="status" role="status" aria-live="polite"></p>
     </main>
 

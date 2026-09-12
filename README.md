@@ -1,10 +1,10 @@
 # Google Calendar ICS Import Helper
 
-Chrome Extension zum direkten Import von ICS- und VCS-Dateien per Google Calendar API.
+Chrome/Vivaldi Extension zum direkten Import von ICS- und VCS-Dateien per Google Calendar API.
 
 ## Installation
 
-1. Chrome offnen und `chrome://extensions` aufrufen.
+1. Chrome `chrome://extensions` oder Vivaldi `vivaldi://extensions` offnen.
 2. `Entwicklermodus` aktivieren.
 3. `Entpackte Erweiterung laden` klicken.
 4. Diesen Ordner auswahlen.
@@ -17,13 +17,17 @@ Diese Extension-ID ist durch den festen Manifest-Key stabil:
 
 Google Cloud Console:
 
-1. `APIs & Services` > `OAuth consent screen` konfigurieren.
-2. `APIs & Services` > `Credentials` > `Create credentials` > `OAuth client ID`.
-3. Application type: `Chrome Extension`.
-4. Extension ID: `lmnbajijajlpkjhmhgohlpocfnmokdak`.
-5. Die erzeugte Client ID in `manifest.json` bei `oauth2.client_id` eintragen.
+1. [Google Calendar API aktivieren](https://console.cloud.google.com/apis/library/calendar-json.googleapis.com).
+2. [OAuth Consent Screen konfigurieren](https://console.cloud.google.com/apis/credentials/consent).
+3. [Credentials offnen](https://console.cloud.google.com/apis/credentials).
+4. [OAuth Client ID erstellen](https://console.cloud.google.com/apis/credentials/oauthclient).
+5. Application type: `Web application`.
+6. Authorized redirect URI: `https://lmnbajijajlpkjhmhgohlpocfnmokdak.chromiumapp.org/`.
+7. Die erzeugte Client ID in `popup.js` bei `oauthClientId` eintragen.
 
 Der private Extension-Key liegt in `extension-key.pem`. Diese Datei nicht veroffentlichen oder teilen. Der offentliche Anteil steht als `key` in `manifest.json` und sorgt fur die stabile Extension-ID.
+
+Kein Client Secret in der Extension speichern. Browser-Extensions sind offentliche Clients; die Extension verwendet `chrome.identity.launchWebAuthFlow` mit Access Token Redirect.
 
 ## Nutzung
 

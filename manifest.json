@@ -3,7 +3,7 @@
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzaLCFJqVPaIMgyfHAuLXBMCViGP8+v6MuxEFtaYEcEz74VyL/cZAHsDWdJLWvVrDdXfpegLIKb+My5ftRiU+DH6KonTFWB0zFa0JY+CT03DKYz0heGGHq9WRrJ7Ee8N2YZt58HBEOZ3yT5qqvAVsW6IIVqlaCYO8R9Qap/w40zCRMgr8eL9g+RAj7nSjTwoPMhlypv0lPafEk/tvu4AY4PcEh16qU6IBaDuMkKrMgNJmCpxwBrHPug8LGoNLWWAI/9uC2YPBktW8tWsnQAbmQlS2DfdENA22kPgjo1Hpu8Xo3dImt8RpoonU1S7+dc4Mp6YntPIVnFs52NzdaeiGIQIDAQAB",
   "name": "Google Calendar ICS Import Helper",
   "description": "Importiert ICS-Dateien schneller in Google Calendar.",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "action": {
     "default_icon": {
       "16": "icon-16.png",
@@ -21,12 +21,5 @@
     "128": "icon-128.png"
   },
   "permissions": ["storage", "identity"],
-  "oauth2": {
-    "client_id": "645567435795-subvidhieu832cfsp2moja63cbi0edqr.apps.googleusercontent.com",
-    "scopes": [
-      "https://www.googleapis.com/auth/calendar.events",
-      "https://www.googleapis.com/auth/calendar.readonly"
-    ]
-  },
   "host_permissions": ["https://www.googleapis.com/*"]
 }

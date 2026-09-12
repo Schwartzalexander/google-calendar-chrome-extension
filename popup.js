@@ -1,7 +1,15 @@
+const oauthClientId = "645567435795-1bm32jndinun1pflapkgg1hm0vod49dp.apps.googleusercontent.com";
+const oauthScopes = [
+  "https://www.googleapis.com/auth/calendar.events",
+  "https://www.googleapis.com/auth/calendar.readonly"
+];
+
 const calendarSelect = document.querySelector("#calendarSelect");
 const fileInput = document.querySelector("#fileInput");
 const chooseButton = document.querySelector("#chooseButton");
 const dropZone = document.querySelector("#dropZone");
+const progress = document.querySelector("#progress");
+const progressText = document.querySelector("#progressText");
 const statusText = document.querySelector("#status");
 
 loadCalendars();
@@ -40,7 +48,7 @@ async function loadCalendars() {
   showStatus("Google-Kalender werden geladen...");
 
   try {
-    const token = await getAuthToken(true);
+    const token = await getAuthToken();
     const calendars = await googleApi("https://www.googleapis.com/calendar/v3/users/me/calendarList", token);
     const writableCalendars = (calendars.items || []).filter((calendar) => {
       return ["owner", "writer"].includes(calendar.accessRole);
@@ -91,7 +99,7 @@ async function startImport(file) {
       return;
     }
 
-    const token = await getAuthToken(true);
+    const token = await getAuthToken();
     let imported = 0;
 
     for (const event of events) {
@@ -237,15 +245,61 @@ async function insertEvent(calendarId, event, token) {
   });
 }
 
-function getAuthToken(interactive) {
+async function getAuthToken() {
+  const cached = await chrome.storage.local.get("googleAccessToken");
+  const tokenInfo = cached.googleAccessToken;
+
+  if (tokenInfo?.accessToken && tokenInfo.expiresAt > Date.now() + 60000) {
+    return tokenInfo.accessToken;
+  }
+
+  const redirectUri = chrome.identity.getRedirectURL();
+  const authUrl = new URL("https://accounts.google.com/o/oauth2/v2/auth");
+  authUrl.searchParams.set("client_id", oauthClientId);
+  authUrl.searchParams.set("response_type", "token");
+  authUrl.searchParams.set("redirect_uri", redirectUri);
+  authUrl.searchParams.set("scope", oauthScopes.join(" "));
+  authUrl.searchParams.set("prompt", "consent");
+
+  const redirectUrl = await launchAuthFlow(authUrl.toString());
+  const fragment = new URL(redirectUrl).hash.slice(1);
+  const params = new URLSearchParams(fragment);
+  const accessToken = params.get("access_token");
+  const expiresIn = Number(params.get("expires_in") || "3600");
+  const error = params.get("error");
+
+  if (error) {
+    throw new Error(`Google OAuth Fehler: ${error}`);
+  }
+
+  if (!accessToken) {
+    throw new Error("Google OAuth hat keinen Access Token zuruckgegeben.");
+  }
+
+  await chrome.storage.local.set({
+    googleAccessToken: {
+      accessToken,
+      expiresAt: Date.now() + expiresIn * 1000
+    }
+  });
+
+  return accessToken;
+}
+
+function launchAuthFlow(url) {
   return new Promise((resolve, reject) => {
-    chrome.identity.getAuthToken({ interactive }, (token) => {
+    chrome.identity.launchWebAuthFlow({ url, interactive: true }, (redirectUrl) => {
       if (chrome.runtime.lastError) {
         reject(new Error(chrome.runtime.lastError.message));
         return;
       }
 
-      resolve(token);
+      if (!redirectUrl) {
+        reject(new Error("Google OAuth wurde ohne Redirect beendet."));
+        return;
+      }
+
+      resolve(redirectUrl);
     });
   });
 }
@@ -260,7 +314,7 @@ async function googleApi(url, token, options = {}) {
   });
 
   if (response.status === 401) {
-    chrome.identity.removeCachedAuthToken({ token });
+    await chrome.storage.local.remove("googleAccessToken");
   }
 
   if (!response.ok) {
@@ -305,6 +359,7 @@ function setBusy(isBusy) {
   chooseButton.disabled = isBusy;
   calendarSelect.disabled = isBusy;
   dropZone.style.pointerEvents = isBusy ? "none" : "auto";
+  progress.hidden = !isBusy;
 }
 
 function clearStatus() {
@@ -315,18 +370,21 @@ function clearStatus() {
 function showStatus(message) {
   statusText.classList.remove("error", "success");
   statusText.textContent = message;
+  progressText.textContent = message;
 }
 
 function showSuccess(message) {
   statusText.classList.remove("error");
   statusText.classList.add("success");
   statusText.textContent = message;
+  progressText.textContent = "";
 }
 
 function showError(message) {
   statusText.classList.remove("success");
   statusText.classList.add("error");
   statusText.textContent = message;
+  progressText.textContent = "";
 }
 
 function escapeHtml(value) {
