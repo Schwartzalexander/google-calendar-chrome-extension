@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ICS Import</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main>
+      <h1>Google Calendar Import</h1>
+      <p class="hint">ICS-Datei hier ablegen und direkt per Google Calendar API importieren.</p>
+
+      <label class="field-label" for="calendarSelect">Zielkalender</label>
+      <select id="calendarSelect">
+        <option value="">Kalender werden geladen...</option>
+      </select>
+
+      <label id="dropZone" class="drop-zone" for="fileInput">
+        <span class="drop-title">Datei hier reinziehen</span>
+        <span class="drop-subtitle">.ics oder .vcs</span>
+      </label>
+
+      <input id="fileInput" type="file" accept=".ics,.vcs,text/calendar" hidden>
+      <button id="chooseButton" type="button">Datei offnen</button>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

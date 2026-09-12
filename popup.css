@@ -1,0 +1,110 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+  width: 360px;
+  margin: 0;
+  color: #202124;
+  background: #f8fbff;
+}
+
+main {
+  padding: 18px;
+}
+
+h1 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.hint {
+  margin: 0 0 14px;
+  color: #5f6368;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.field-label {
+  display: block;
+  margin: 0 0 6px;
+  color: #3c4043;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+select {
+  width: 100%;
+  margin: 0 0 14px;
+  border: 1px solid #dadce0;
+  border-radius: 10px;
+  padding: 9px 10px;
+  background: #fff;
+  color: #202124;
+  font: inherit;
+  font-size: 13px;
+}
+
+.drop-zone {
+  display: grid;
+  place-items: center;
+  gap: 4px;
+  min-height: 118px;
+  padding: 18px;
+  border: 2px dashed #7baaf7;
+  border-radius: 16px;
+  background: #fff;
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 120ms ease, background 120ms ease, transform 120ms ease;
+}
+
+.drop-zone.is-dragover {
+  border-color: #1a73e8;
+  background: #e8f0fe;
+  transform: scale(1.01);
+}
+
+.drop-title {
+  font-weight: 650;
+}
+
+.drop-subtitle {
+  color: #5f6368;
+  font-size: 12px;
+}
+
+button {
+  width: 100%;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 14px;
+  background: #1a73e8;
+  color: #fff;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button:disabled {
+  background: #9aa0a6;
+  cursor: wait;
+}
+
+.status {
+  min-height: 18px;
+  margin: 10px 0 0;
+  color: #5f6368;
+  font-size: 12px;
+}
+
+.status.error {
+  color: #b3261e;
+}
+
+.status.success {
+  color: #137333;
+}
