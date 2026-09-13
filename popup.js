@@ -101,6 +101,7 @@ async function startImport(file) {
 
     const token = await getAuthToken();
     let imported = 0;
+    const firstEventDate = getFirstEventDate(events);
 
     for (const event of events) {
       showStatus(`Importiere ${imported + 1} von ${events.length}...`);
@@ -109,6 +110,7 @@ async function startImport(file) {
     }
 
     showSuccess(`${imported} von ${events.length} Terminen importiert.`);
+    openCalendarAtDate(firstEventDate);
   } catch (error) {
     showError(error.message || "Import fehlgeschlagen.");
   } finally {
@@ -243,6 +245,32 @@ async function insertEvent(calendarId, event, token) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(event)
   });
+}
+
+function getFirstEventDate(events) {
+  const dates = events.map(getEventStartDate).filter(Boolean).sort();
+  return dates[0] || null;
+}
+
+function getEventStartDate(event) {
+  if (event.start.date) {
+    return event.start.date;
+  }
+
+  if (!event.start.dateTime) {
+    return null;
+  }
+
+  return event.start.dateTime.slice(0, 10);
+}
+
+function openCalendarAtDate(dateString) {
+  if (!dateString) {
+    return;
+  }
+
+  const [year, month, day] = dateString.split("-");
+  chrome.tabs.create({ url: `https://calendar.google.com/calendar/u/0/r/day/${year}/${month}/${day}` });
 }
 
 async function getAuthToken() {
