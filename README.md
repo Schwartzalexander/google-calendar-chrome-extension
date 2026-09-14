@@ -34,8 +34,10 @@ Kein Client Secret in der Extension speichern. Browser-Extensions sind offentlic
 1. Extension-Icon anklicken.
 2. Beim ersten Start Google OAuth erlauben.
 3. Zielkalender auswahlen.
-4. ICS- oder VCS-Datei per Drag and Drop ablegen oder `Datei offnen` klicken.
-5. Die Extension importiert die Termine direkt per Google Calendar API.
+4. Optional `Vor dem Import Vorschau anzeigen` aktivieren oder deaktivieren. Die Auswahl wird gespeichert.
+5. ICS- oder VCS-Datei per Drag and Drop ablegen oder `Datei offnen` klicken.
+6. Wenn die Vorschau aktiv ist, Termine prufen und `Termine importieren` klicken.
+7. Die Extension importiert die Termine direkt per Google Calendar API und offnet danach Google Calendar am Datum des ersten importierten Termins.
 
 ## Unterstutzte ICS-Felder
 

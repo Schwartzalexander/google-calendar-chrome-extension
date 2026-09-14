@@ -16,6 +16,11 @@
         <option value="">Kalender werden geladen...</option>
       </select>
 
+      <label class="checkbox-row">
+        <input id="previewCheckbox" type="checkbox">
+        <span>Vor dem Import Vorschau anzeigen</span>
+      </label>
+
       <label id="dropZone" class="drop-zone" for="fileInput">
         <span class="drop-title">Datei hier reinziehen</span>
         <span class="drop-subtitle">.ics oder .vcs</span>
@@ -30,6 +35,7 @@
       <p id="status" class="status" role="status" aria-live="polite"></p>
     </main>
 
+    <script src="shared.js"></script>
     <script src="popup.js"></script>
   </body>
 </html>

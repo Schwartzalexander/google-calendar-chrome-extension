@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ICS Import Vorschau</title>
+    <link rel="stylesheet" href="preview.css">
+  </head>
+  <body>
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Google Calendar ICS Import Helper</p>
+          <h1>Import-Vorschau</h1>
+          <p id="summary" class="summary">Termine werden geladen...</p>
+        </div>
+        <button id="importButton" type="button">Termine importieren</button>
+      </section>
+
+      <div id="progress" class="progress" hidden>
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="progressText">Bitte warten...</span>
+      </div>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <section id="eventList" class="event-list"></section>
+    </main>
+
+    <script src="shared.js"></script>
+    <script src="preview.js"></script>
+  </body>
+</html>
