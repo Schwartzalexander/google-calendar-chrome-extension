@@ -115,6 +115,12 @@ button:disabled {
   gap: 14px;
 }
 
+.bottom-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 22px;
+}
+
 .event-card {
   padding: 18px;
   border: 1px solid #dfe6f5;
@@ -162,5 +168,9 @@ a {
 
   .event-meta {
     grid-template-columns: 1fr;
+  }
+
+  .bottom-actions button {
+    width: 100%;
   }
 }

@@ -1,5 +1,6 @@
 const summary = document.querySelector("#summary");
 const importButton = document.querySelector("#importButton");
+const bottomImportButton = document.querySelector("#bottomImportButton");
 const progress = document.querySelector("#progress");
 const progressText = document.querySelector("#progressText");
 const statusText = document.querySelector("#status");
@@ -9,6 +10,7 @@ let previewData = null;
 
 initPreview();
 importButton.addEventListener("click", importPreviewEvents);
+bottomImportButton.addEventListener("click", importPreviewEvents);
 
 async function initPreview() {
   const { pendingImportPreview } = await chrome.storage.local.get("pendingImportPreview");
@@ -16,6 +18,7 @@ async function initPreview() {
 
   if (!previewData?.events?.length) {
     importButton.disabled = true;
+    bottomImportButton.disabled = true;
     showError("Keine Vorschau-Daten gefunden. Bitte die Datei erneut uber das Extension-Popup auswahlen.");
     return;
   }
@@ -110,6 +113,7 @@ function googleMapsUrl(location) {
 
 function setBusy(isBusy) {
   importButton.disabled = isBusy;
+  bottomImportButton.disabled = isBusy;
   progress.hidden = !isBusy;
 }
 
