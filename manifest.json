@@ -20,6 +20,6 @@
     "48": "icon-48.png",
     "128": "icon-128.png"
   },
-  "permissions": ["storage", "identity", "tabs"],
-  "host_permissions": ["https://www.googleapis.com/*"]
+  "permissions": ["storage", "identity", "tabs", "scripting"],
+  "host_permissions": ["https://www.googleapis.com/*", "https://calendar.google.com/*"]
 }

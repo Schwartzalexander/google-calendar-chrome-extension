@@ -2,14 +2,18 @@ const calendarSelect = document.querySelector("#calendarSelect");
 const previewCheckbox = document.querySelector("#previewCheckbox");
 const fileInput = document.querySelector("#fileInput");
 const chooseButton = document.querySelector("#chooseButton");
+const switchTimezoneButton = document.querySelector("#switchTimezoneButton");
 const dropZone = document.querySelector("#dropZone");
 const progress = document.querySelector("#progress");
 const progressText = document.querySelector("#progressText");
 const statusText = document.querySelector("#status");
 
+const calendarSettingsUrl = "https://calendar.google.com/calendar/u/0/r/settings";
+
 initPopup();
 
 chooseButton.addEventListener("click", () => fileInput.click());
+switchTimezoneButton.addEventListener("click", switchCalendarTimezones);
 previewCheckbox.addEventListener("change", () => {
   chrome.storage.local.set({ showPreviewBeforeImport: previewCheckbox.checked });
 });
@@ -132,6 +136,107 @@ async function openPreview(fileName, events) {
   showStatus("Vorschau wurde geoffnet.");
 }
 
+async function switchCalendarTimezones() {
+  clearStatus();
+  setBusy(true);
+
+  try {
+    showStatus("Google Calendar Einstellungen werden geoffnet...");
+    const tab = await getOrCreateSettingsTab();
+    await waitForTabComplete(tab.id);
+
+    showStatus("Zeitzonen werden gewechselt...");
+    const [result] = await chrome.scripting.executeScript({
+      target: { tabId: tab.id },
+      func: clickSwitchTimezoneButton
+    });
+
+    if (!result?.result?.clicked) {
+      throw new Error(result?.result?.message || "Button 'Zeitzone wechseln' wurde nicht gefunden.");
+    }
+
+    showSuccess("Zeitzonen wurden gewechselt.");
+  } catch (error) {
+    showError(error.message || "Zeitzonen konnten nicht gewechselt werden.");
+  } finally {
+    setBusy(false);
+  }
+}
+
+async function getOrCreateSettingsTab() {
+  const [existingTab] = await chrome.tabs.query({ url: `${calendarSettingsUrl}*` });
+
+  if (existingTab?.id) {
+    return existingTab;
+  }
+
+  return chrome.tabs.create({ url: calendarSettingsUrl, active: false });
+}
+
+function waitForTabComplete(tabId) {
+  return new Promise((resolve, reject) => {
+    const timeoutId = setTimeout(() => {
+      chrome.tabs.onUpdated.removeListener(handleUpdated);
+      reject(new Error("Google Calendar Einstellungen wurden nicht rechtzeitig geladen."));
+    }, 30000);
+
+    function finish() {
+      clearTimeout(timeoutId);
+      chrome.tabs.onUpdated.removeListener(handleUpdated);
+      resolve();
+    }
+
+    function handleUpdated(updatedTabId, changeInfo) {
+      if (updatedTabId === tabId && changeInfo.status === "complete") {
+        finish();
+      }
+    }
+
+    chrome.tabs.onUpdated.addListener(handleUpdated);
+    chrome.tabs.get(tabId, (tab) => {
+      if (chrome.runtime.lastError) {
+        clearTimeout(timeoutId);
+        chrome.tabs.onUpdated.removeListener(handleUpdated);
+        reject(new Error(chrome.runtime.lastError.message));
+        return;
+      }
+
+      if (tab.status === "complete") {
+        finish();
+      }
+    });
+  });
+}
+
+function clickSwitchTimezoneButton() {
+  const buttonTexts = ["Zeitzone wechseln", "Zeitzonen wechseln", "Switch time zones", "Swap time zones"];
+  const deadline = Date.now() + 10000;
+
+  return new Promise((resolve) => {
+    function tryClick() {
+      const button = [...document.querySelectorAll("button, [role='button']")].find((candidate) => {
+        const text = `${candidate.getAttribute("aria-label") || ""} ${candidate.textContent || ""}`.trim();
+        return buttonTexts.some((buttonText) => text.includes(buttonText));
+      });
+
+      if (button) {
+        button.click();
+        resolve({ clicked: true });
+        return;
+      }
+
+      if (Date.now() >= deadline) {
+        resolve({ clicked: false, message: "Button 'Zeitzone wechseln' wurde nicht gefunden." });
+        return;
+      }
+
+      setTimeout(tryClick, 250);
+    }
+
+    tryClick();
+  });
+}
+
 async function importEvents(events, calendarId) {
   const token = await getAuthToken();
   const firstEventDate = getFirstEventDate(events);
@@ -149,6 +254,7 @@ async function importEvents(events, calendarId) {
 
 function setBusy(isBusy) {
   chooseButton.disabled = isBusy;
+  switchTimezoneButton.disabled = isBusy;
   calendarSelect.disabled = isBusy;
   previewCheckbox.disabled = isBusy;
   dropZone.style.pointerEvents = isBusy ? "none" : "auto";

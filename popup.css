@@ -112,6 +112,31 @@ button:disabled {
   cursor: wait;
 }
 
+hr {
+  margin: 16px 0 12px;
+  border: 0;
+  border-top: 1px solid #dadce0;
+}
+
+.timezone-hint {
+  margin: 0 0 10px;
+  color: #5f6368;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.secondary-button {
+  border: 1px solid #dadce0;
+  background: #fff;
+  color: #1a73e8;
+}
+
+.secondary-button:disabled {
+  border-color: #9aa0a6;
+  background: #fff;
+  color: #9aa0a6;
+}
+
 .progress {
   display: flex;
   align-items: center;
