@@ -1,0 +1,42 @@
+.ics-helper-timezone-button {
+  flex: 0 0 auto;
+  align-self: center;
+  margin-right: 12px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ics-helper-timezone-button:hover:not(:disabled) {
+  background: rgba(128, 128, 128, 0.16);
+}
+
+.ics-helper-timezone-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.ics-helper-timezone-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+#ics-helper-timezone-status {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10000;
+  max-width: min(600px, 90vw);
+  padding: 12px 20px;
+  border-radius: 8px;
+  background: #202124;
+  color: #fff;
+  font: 14px/1.5 Arial, sans-serif;
+  box-shadow: 0 2px 8px #0004;
+}

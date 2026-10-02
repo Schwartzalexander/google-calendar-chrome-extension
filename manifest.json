@@ -21,5 +21,12 @@
     "128": "icon-128.png"
   },
   "permissions": ["storage", "identity", "tabs", "scripting"],
-  "host_permissions": ["https://www.googleapis.com/*", "https://calendar.google.com/*"]
+  "host_permissions": ["https://www.googleapis.com/*", "https://calendar.google.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://calendar.google.com/calendar/*"],
+      "js": ["calendar-timezones.js"],
+      "css": ["calendar-timezones.css"]
+    }
+  ]
 }
